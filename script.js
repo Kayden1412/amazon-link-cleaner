@@ -6,6 +6,29 @@
   const cleanBtn = document.getElementById('cleanBtn');
   const copyBtn = document.getElementById('copyBtn');
   const clearBtn = document.getElementById('clearBtn');
+  const themeBtn = document.getElementById('themeBtn');
+
+  const THEME_KEY = 'amazon-link-cleaner-theme';
+
+  function preferredTheme() {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved === 'light' || saved === 'dark') return saved;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    const nextLabel = theme === 'dark' ? 'Light mode' : 'Dark mode';
+    themeBtn.textContent = nextLabel;
+    themeBtn.setAttribute('aria-label', 'Switch to ' + nextLabel.toLowerCase());
+  }
+
+  function toggleTheme() {
+    const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    const next = current === 'dark' ? 'light' : 'dark';
+    localStorage.setItem(THEME_KEY, next);
+    applyTheme(next);
+  }
 
   function setStatus(message, type) {
     status.textContent = message;
@@ -79,11 +102,13 @@
   cleanBtn.addEventListener('click', handleClean);
   copyBtn.addEventListener('click', handleCopy);
   clearBtn.addEventListener('click', handleClear);
+  themeBtn.addEventListener('click', toggleTheme);
   input.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) handleClean();
   });
 
-  // Clean on load if there's a hash/query param for convenience
+  applyTheme(preferredTheme());
+
   const params = new URLSearchParams(location.search);
   const prefill = params.get('url');
   if (prefill) {
