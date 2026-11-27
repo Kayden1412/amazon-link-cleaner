@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amazon Link Cleaner</title>
+  <meta name="description" content="Remove tracking parameters from Amazon links and get a clean product URL.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Amazon Link Cleaner</h1>
+    <p class="subtitle">Paste an Amazon product link to strip tracking and get a clean URL.</p>
+
+    <label for="input" class="label">Amazon URL</label>
+    <textarea id="input" class="input" rows="4" placeholder="https://www.amazon.co.jp/%E6%A5%8A%E8%8A%B1%E3%81%AE%E6%AD%8C-%E9%9D%92%E6%B3%A2-%E6%9D%8F/dp/4087718298?tag=..."></textarea>
+
+    <div class="actions">
+      <button id="cleanBtn" class="btn primary">Clean link</button>
+      <button id="clearBtn" class="btn">Clear</button>
+    </div>
+
+    <div id="resultWrap" class="result-wrap hidden" aria-live="polite">
+      <label for="output" class="label">Clean URL</label>
+      <div class="output-row">
+        <input id="output" class="output" type="text" readonly>
+        <button id="copyBtn" class="btn primary">Copy</button>
+      </div>
+      <p id="status" class="status"></p>
+    </div>
+
+    <section class="notes">
+      <h2>How it works</h2>
+      <ul>
+        <li>Finds the product ID (ASIN) in the URL.</li>
+        <li>Keeps the Amazon domain and removes tracking/query parameters.</li>
+        <li>Returns a clean link like <code>https://www.amazon.co.jp/dp/4087718298</code>.</li>
+      </ul>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
