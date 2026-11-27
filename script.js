@@ -9,11 +9,22 @@
   const themeBtn = document.getElementById('themeBtn');
 
   const THEME_KEY = 'amazon-link-cleaner-theme';
+  const media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
-  function preferredTheme() {
-    const saved = localStorage.getItem(THEME_KEY);
-    if (saved === 'light' || saved === 'dark') return saved;
-    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  function systemTheme() {
+    return media && media.matches ? 'dark' : 'light';
+  }
+
+  function savedTheme() {
+    try {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved === 'light' || saved === 'dark') return saved;
+    } catch (_) {}
+    return null;
+  }
+
+  function activeTheme() {
+    return savedTheme() || systemTheme();
   }
 
   function applyTheme(theme) {
@@ -21,13 +32,23 @@
     const nextLabel = theme === 'dark' ? 'Light mode' : 'Dark mode';
     themeBtn.textContent = nextLabel;
     themeBtn.setAttribute('aria-label', 'Switch to ' + nextLabel.toLowerCase());
+    themeBtn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
   }
 
   function toggleTheme() {
     const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
     const next = current === 'dark' ? 'light' : 'dark';
-    localStorage.setItem(THEME_KEY, next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
     applyTheme(next);
+  }
+
+  function handleSystemChange() {
+    if (!savedTheme()) applyTheme(systemTheme());
+  }
+
+  if (media) {
+    if (typeof media.addEventListener === 'function') media.addEventListener('change', handleSystemChange);
+    else if (typeof media.addListener === 'function') media.addListener(handleSystemChange);
   }
 
   function setStatus(message, type) {
@@ -107,7 +128,7 @@
     if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) handleClean();
   });
 
-  applyTheme(preferredTheme());
+  applyTheme(activeTheme());
 
   const params = new URLSearchParams(location.search);
   const prefill = params.get('url');
