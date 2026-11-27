@@ -106,6 +106,7 @@
       await navigator.clipboard.writeText(output.value);
       setStatus('Copied to clipboard.', 'ok');
     } catch (_) {
+      output.focus();
       output.select();
       document.execCommand('copy');
       setStatus('Copied to clipboard.', 'ok');

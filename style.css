@@ -114,9 +114,10 @@ h1 {
 }
 
 .output {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  min-height: 52px;
+  resize: none;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .input:focus, .output:focus, .btn:focus-visible {
@@ -177,10 +178,11 @@ html[data-theme="dark"] .btn:hover { filter: brightness(1.12); }
   gap: 12px;
   min-width: 0;
   max-width: 100%;
+  align-items: stretch;
 }
 
 .output-row > * { min-width: 0; }
-.output-row .output { flex: 1 1 0; width: auto; min-width: 0; }
+.output-row .output { flex: 1 1 0; min-width: 0; display: block; }
 .output-row .btn { flex: 0 0 auto; }
 
 .status {
@@ -228,5 +230,9 @@ html[data-theme="dark"] .btn:hover { filter: brightness(1.12); }
 @media (max-width: 640px) {
   .topbar, .actions, .output-row { flex-direction: column; align-items: stretch; }
   .btn, .theme-btn { width: 100%; }
-  .output-row .output { width: 100%; flex: 0 0 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .output-row .output {
+    width: 100%;
+    flex: none;
+    min-height: 52px;
+  }
 }
