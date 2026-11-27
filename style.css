@@ -115,9 +115,11 @@ h1 {
 
 .output {
   min-height: 52px;
-  resize: none;
+  line-height: 1.5;
+  white-space: pre-wrap;
   overflow-wrap: anywhere;
   word-break: break-word;
+  cursor: text;
 }
 
 .input:focus, .output:focus, .btn:focus-visible {

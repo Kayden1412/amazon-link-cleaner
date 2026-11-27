@@ -87,35 +87,54 @@
     return 'https://' + cleanHost + '/dp/' + asin;
   }
 
+  function setOutput(value) {
+    output.textContent = value;
+  }
+
   function handleClean() {
     try {
       const cleaned = cleanAmazonUrl(input.value);
-      output.value = cleaned;
+      setOutput(cleaned);
       resultWrap.classList.remove('hidden');
       setStatus('Tracking parameters removed.', 'ok');
     } catch (err) {
-      output.value = '';
+      setOutput('');
       resultWrap.classList.remove('hidden');
       setStatus(err.message, 'err');
     }
   }
 
+  function legacyCopy(text) {
+    const tmp = document.createElement('textarea');
+    tmp.value = text;
+    tmp.setAttribute('readonly', '');
+    tmp.style.position = 'fixed';
+    tmp.style.top = '-1000px';
+    tmp.style.opacity = '0';
+    document.body.appendChild(tmp);
+    tmp.select();
+    tmp.setSelectionRange(0, text.length);
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
+    document.body.removeChild(tmp);
+    return ok;
+  }
+
   async function handleCopy() {
-    if (!output.value) return;
+    const text = output.textContent;
+    if (!text) return;
     try {
-      await navigator.clipboard.writeText(output.value);
+      await navigator.clipboard.writeText(text);
       setStatus('Copied to clipboard.', 'ok');
     } catch (_) {
-      output.focus();
-      output.select();
-      document.execCommand('copy');
-      setStatus('Copied to clipboard.', 'ok');
+      if (legacyCopy(text)) setStatus('Copied to clipboard.', 'ok');
+      else setStatus('Could not copy automatically. Select the URL and copy it.', 'err');
     }
   }
 
   function handleClear() {
     input.value = '';
-    output.value = '';
+    setOutput('');
     resultWrap.classList.add('hidden');
     setStatus('');
     input.focus();

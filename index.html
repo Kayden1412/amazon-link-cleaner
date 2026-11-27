@@ -19,7 +19,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
   <main class="container">
@@ -42,7 +42,7 @@
     <div id="resultWrap" class="result-wrap hidden" aria-live="polite">
       <label for="output" class="label">Clean URL</label>
       <div class="output-row">
-        <textarea id="output" class="output" rows="2" readonly></textarea>
+        <div id="output" class="output" role="textbox" aria-readonly="true" tabindex="0"></div>
         <button id="copyBtn" class="btn primary" type="button">Copy</button>
       </div>
       <p id="status" class="status"></p>
@@ -57,6 +57,6 @@
       </ul>
     </section>
   </main>
-  <script src="script.js"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
